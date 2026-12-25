@@ -1,0 +1,83 @@
+{
+  "target": {
+    "workspace": "A_RENSEIGNER",
+    "schema": "A_RENSEIGNER",
+    "app_id": "A_RENSEIGNER",
+    "environment": "test",
+    "is_production": false,
+    "authorized_by": "A_RENSEIGNER"
+  },
+  "marker": "A_RENSEIGNER",
+  "cases": [
+    {
+      "id": "ACC-01",
+      "area": "acces",
+      "setup": [
+        "Vérifier que le rôle de test existe, sans le créer"
+      ],
+      "action": "Ouvrir la page d'accueil avec le rôle de test",
+      "expected": "La page s'affiche sans erreur",
+      "cleanup": "Aucun"
+    },
+    {
+      "id": "CRUD-01",
+      "area": "crud",
+      "setup": [
+        "Relever les clés initiales et réserver une clé de test avec le marqueur de campagne"
+      ],
+      "action": "Créer puis modifier une ligne de test avec le rôle Editor et le marqueur de campagne",
+      "expected": "La ligne existe une fois avec la valeur modifiée",
+      "cleanup": "Supprimer la seule ligne par clé et marqueur de campagne et comparer au relevé initial"
+    },
+    {
+      "id": "DONNEES-01",
+      "area": "donnees",
+      "setup": [
+        "Préparer une valeur NULL et une valeur limite autorisées"
+      ],
+      "action": "Relire les deux valeurs",
+      "expected": "Les deux valeurs sont conservées",
+      "cleanup": "Aucun"
+    },
+    {
+      "id": "LOV-01",
+      "area": "lov",
+      "setup": [
+        "Identifier une valeur autorisée"
+      ],
+      "action": "Ouvrir la liste de valeurs",
+      "expected": "La valeur autorisée est proposée",
+      "cleanup": "Aucun"
+    },
+    {
+      "id": "NAVIGATION-01",
+      "area": "navigation",
+      "setup": [
+        "Identifier deux maîtres avec des détails distincts"
+      ],
+      "action": "Changer de maître",
+      "expected": "Seuls les détails du maître courant apparaissent",
+      "cleanup": "Aucun"
+    },
+    {
+      "id": "ERREUR-01",
+      "area": "erreur",
+      "setup": [
+        "Ouvrir la saisie avec le rôle Editor"
+      ],
+      "action": "Soumettre un champ obligatoire vide",
+      "expected": "Erreur de validation sans écriture",
+      "cleanup": "Aucun"
+    },
+    {
+      "id": "SECURITE-01",
+      "area": "securite",
+      "setup": [
+        "Utiliser le rôle Reader et une ligne synthétique identifiée par clé et marqueur"
+      ],
+      "action": "Tenter une modification de cette ligne",
+      "expected": "Refus serveur et ligne inchangée",
+      "cleanup": "En cas de mutation inattendue, arrêter et restaurer la ligne par clé et marqueur selon le journal"
+    }
+  ]
+}
